@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = $PSScriptRoot
-$version = '1.0.1'
+$version = '1.1.0'
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $projectRoot ('dist\' + $version) }
 $destination = [IO.Path]::GetFullPath($OutputDirectory)
 $buildOutput = Join-Path $projectRoot 'build'

@@ -8,13 +8,13 @@ A small, open-source Windows tray app that keeps your computer awake with one cl
 
 ## Use
 
-1. Download and extract **Despert-1.0.1-portable.zip**, then open **Despert.exe**. Requires Windows 10/11 and .NET Framework 4.8; no installation or administrator rights.
+1. Download and extract **Despert-1.1.0-portable.zip**, then open **Despert.exe**. Requires Windows 10/11 and .NET Framework 4.8; no installation or administrator rights.
 2. Click the cup near the clock to toggle. **No steam: inactive. Steam: active.** If it is hidden, drag it from the **^** tray area onto the taskbar.
-3. Right-click for **Activate/Deactivate**, **Start with Windows**, **About…**, or **Exit**.
+3. Right-click for **Activate/Deactivate**, **Activate at Windows sign-in**, **About…**, or **Exit**.
 
-**Windows publisher notice:** the portable executable is currently unsigned, so Windows may show **Unknown publisher** or a SmartScreen warning. Version 1.0.1 does not remove that warning. See [signing status and options](docs/SIGNING.md).
+**Windows publisher notice:** the portable executable is currently unsigned, so Windows may show **Unknown publisher** or a SmartScreen warning. See [signing status and options](docs/SIGNING.md).
 
-Despert always opens inactive. Once activated, it stays active until you switch it off or exit. There is no timer, mode selector, or success popup. Close an older copy before opening a new version.
+Opening Despert manually starts it inactive. Enabling automatic startup launches it with `--active` at sign-in. If upgrading from 1.0.1, uncheck and recheck the option once to update the startup command. Once activated, it stays active until you switch it off or exit. There is no timer, mode selector, or success popup. Close an older copy before opening a new version.
 
 Optional Windows startup is unchecked by default and applies only to your user account. Keep the executable in a permanent folder before enabling it. After moving it, uncheck and recheck the option from the new copy. Windows Startup Apps settings and device policies can still disable startup. **Exit** closes the current process; uncheck startup before removing the app.
 

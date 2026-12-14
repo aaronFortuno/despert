@@ -15,8 +15,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Aarón Fortuño")]
 [assembly: AssemblyDescription("One-click Windows tray utility to keep your computer awake.")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Aarón Fortuño and Despert contributors")]
-[assembly: AssemblyVersion("1.0.1.0")]
-[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace Despert
 {
@@ -127,7 +127,7 @@ namespace Despert
         private bool _errorShown;
         private AboutDialog _aboutDialog;
 
-        public DespertContext()
+        public DespertContext(bool startActive)
         {
             _session = new Session();
             _session.SetMode(KeepMode.ZeroMove);
@@ -154,6 +154,7 @@ namespace Despert
                 _timer.Interval = 1000;
                 _timer.Tick += OnTick;
                 _timer.Start();
+                if (startActive) ToggleActive();
             }
             catch { Dispose(); throw; }
         }
@@ -424,7 +425,7 @@ namespace Despert
     internal static class Program
     {
         [STAThread]
-        private static int Main()
+        private static int Main(string[] args)
         {
             bool created;
             using (Mutex mutex = new Mutex(false, @"Local\Despert", out created))
@@ -439,7 +440,7 @@ namespace Despert
                 {
                     Application.EnableVisualStyles();
                     Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
-                    using (DespertContext context = new DespertContext()) Application.Run(context);
+                    using (DespertContext context = new DespertContext(StartupRegistration.ShouldStartActive(args))) Application.Run(context);
                     return 0;
                 }
                 catch (Exception ex)

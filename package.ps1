@@ -1,7 +1,7 @@
 param([switch]$SkipBuild)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$version = '1.0.1'
+$version = '1.1.0'
 $release = Join-Path $root ('dist\' + $version)
 if (-not $SkipBuild) { & (Join-Path $root 'build.ps1') -Test }
 if (-not (Test-Path -LiteralPath (Join-Path $release 'Despert.exe'))) { throw 'Primer cal compilar la versio.' }
@@ -33,7 +33,7 @@ $instructions = @(
     ('DESPERT ' + $version),
     '',
     'Open portable\Despert.exe. It starts inactive. Click the cup to toggle.',
-    'Right-click: activation, optional Windows startup, About and Exit.',
+    'Right-click: activation, optional activation at Windows sign-in, About and Exit.',
     'To keep the cup visible, drag it from the hidden tray area to the taskbar.',
     'Keep the executable in a fixed location before enabling Windows startup.',
     '',

@@ -40,13 +40,19 @@ internal static class StartupTests
         try
         {
             Assembly assembly = Assembly.LoadFrom(Path.GetFullPath(args[0]));
+            MethodInfo parse = assembly.GetType("Despert.StartupRegistration").GetMethod("ShouldStartActive");
+            Func<string[], bool> active = a => (bool)parse.Invoke(null, new object[] { a });
+            Check(!active(new string[0]), "manual and legacy launches stay inactive");
+            Check(active(new string[] { "--active" }), "Windows startup activates");
+            Check(!active(new string[] { "--other" }), "unknown argument stays inactive");
+            Check(!active(new string[] { "--active", "extra" }), "extra arguments stay inactive");
             build = assembly.GetType("Despert.StartupRegistration").GetMethod("BuildCommand");
             string path = @"C:\Equip docent\Àrea personal\Despert.exe";
-            Check(Command(path) == "\"" + path + "\"", "spaces and Unicode use one quoted executable path");
+            Check(Command(path) == "\"" + path + "\" --active", "spaces and Unicode use one quoted executable path");
             path = @"\\servidor\carpeta compartida\Despert.exe";
-            Check(Command(path) == "\"" + path + "\"", "absolute UNC path stays quoted");
+            Check(Command(path) == "\"" + path + "\" --active", "absolute UNC path stays quoted");
             path = @"C:\literal %TEMP%\Despert.exe";
-            Check(Command(path) == "\"" + path + "\"", "no environment expansion in REG_SZ command");
+            Check(Command(path) == "\"" + path + "\" --active", "no environment expansion in REG_SZ command");
             Reject(null, "null path rejected");
             Reject("", "empty path rejected");
             Reject("Despert.exe", "relative path rejected");
@@ -56,9 +62,9 @@ internal static class StartupTests
             Reject("C:\\Despert.exe\" --other", "argument injection rejected");
             Reject("C:\\line\r\nbreak.exe", "line break rejected");
             Reject("C:\\nul\0.exe", "NUL rejected");
-            path = @"C:\" + new string('a', 251) + ".exe";
+            path = @"C:\" + new string('a', 242) + ".exe";
             Check(Command(path).Length == 260, "documented Run length boundary accepted");
-            Reject(@"C:\" + new string('a', 252) + ".exe", "overlong Run command rejected");
+            Reject(@"C:\" + new string('a', 243) + ".exe", "overlong Run command rejected");
             Console.WriteLine("Startup checks passed: " + count);
             return 0;
         }

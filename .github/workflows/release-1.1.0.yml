@@ -1,0 +1,38 @@
+name: Publish Despert 1.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.1.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'aaronFortuno/despert' && github.event.head_commit.message == 'Release Despert 1.1.0 with optional activation at sign-in'
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build, test and verify exported sources
+        shell: pwsh
+        run: |
+          .\prepare-toolchain.ps1
+          .\package.ps1
+          .\tools\VerifyExport.ps1
+          Get-FileHash dist/1.1.0/Despert.exe
+      - name: Publish verified packages
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @'
+          **Download Despert-1.1.0-portable.zip** for Windows 10/11 with .NET Framework 4.8. The executable is unsigned.
+
+          Choose **Activate at Windows sign-in** to start active automatically. Manual launches still start inactive. If upgrading, turn the existing startup option off and back on once from the new copy.
+
+          **Català** — Descarrega Despert-1.1.0-portable.zip. Tria **Activar en iniciar Windows**. Si ja tenies marcada l'opció anterior, desmarca-la i torna-la a marcar un cop des de la nova versió. Si l'obres a mà, continuarà desactivat fins que facis clic a la tassa.
+          '@
+          gh release create v1.1.0 dist/Despert-1.1.0-portable.zip dist/Despert-1.1.0-complete.zip dist/Despert-1.1.0-source.zip dist/Despert-1.1.0-SHA256SUMS.txt --target $env:GITHUB_SHA --latest --title 'Despert 1.1.0' --notes $notes
+          if ($LASTEXITCODE) { throw 'Release creation failed' }
+          gh release view --json tagName,assets,url

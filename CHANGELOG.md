@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-12-14
+
+- Enable **Activate at Windows sign-in** to start active at login. Manual launches still start inactive.
+- If startup was enabled in an earlier version, turn it off and back on once from the new copy.
+- Updated the tray menu in all five languages and added startup argument and path length tests.
+
 ## 1.0.1 — 2026-10-24
 
 - Added the author's existing Lightning QR to About, drawn locally with crisp integer-sized modules and a white quiet zone.

@@ -10,6 +10,13 @@ namespace Despert
     {
         private const string RunSubKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         private const string ValueName = "Despert";
+        private const string ActiveArgument = "--active";
+
+        public static bool ShouldStartActive(string[] args)
+        {
+            return args != null && args.Length == 1 && args[0] == ActiveArgument;
+        }
+
         private const int MaxCommandLength = 260;
 
         // Configuració, no garantia que Windows executi l'aplicació.
@@ -70,7 +77,7 @@ namespace Despert
                 !string.Equals(extension, ".exe", StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException(Strings.Get("PathExe"), "executablePath");
 
-            string command = "\"" + path + "\"";
+            string command = "\"" + path + "\" " + ActiveArgument;
             if (command.Length > MaxCommandLength)
                 throw new ArgumentException(Strings.Get("PathLong"), "executablePath");
             return command;

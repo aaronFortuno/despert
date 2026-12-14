@@ -15,7 +15,7 @@ namespace Despert
                 // English, Catalan, Spanish, Basque, Galician
                 { "Activate", new string[] { "&Activate", "&Activar", "&Activar", "&Aktibatu", "&Activar" } },
                 { "Deactivate", new string[] { "&Deactivate", "&Desactivar", "&Desactivar", "&Desaktibatu", "&Desactivar" } },
-                { "StartWindows", new string[] { "Start with &Windows", "Iniciar amb &Windows", "Iniciar con &Windows", "Hasi &Windows-ekin", "Iniciar con &Windows" } },
+                { "StartWindows", new string[] { "Activate at &Windows sign-in", "Activar en iniciar &Windows", "Activar al iniciar &Windows", "Aktibatu &Windows abiatzean", "Activar ao iniciar &Windows" } },
                 { "Unavailable", new string[] { "unavailable", "no disponible", "no disponible", "ez dago erabilgarri", "non dispoñíbel" } },
                 { "About", new string[] { "A&bout…", "So&bre…", "A&cerca de…", "&Honi buruz…", "A&cerca de…" } },
                 { "Exit", new string[] { "E&xit", "&Surt", "&Salir", "Ir&ten", "&Saír" } },
